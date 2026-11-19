@@ -168,6 +168,12 @@
     .projects{
       display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px
     }
+    .gr-pro-feature{margin-top:28px;padding:18px;border:1px solid rgba(229,188,112,.38);border-radius:18px;background:linear-gradient(135deg,rgba(22,57,79,.48),rgba(18,29,42,.92));display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center}
+    .gr-pro-feature img{width:100%;border-radius:11px;border:1px solid rgba(229,188,112,.28);display:block}
+    .gr-pro-feature__copy h3{margin:0 0 10px;font-size:1.35rem;color:#f1d6a0}
+    .gr-pro-feature__copy p{color:#c7d4df;line-height:1.7;font-size:.94rem}
+    .gr-pro-feature__copy a{display:inline-block;margin-top:6px;padding:10px 15px;border:1px solid #cd9f5d;border-radius:10px;color:#f7dcaa;text-decoration:none;font-weight:800;background:#302b25}
+    .gr-pro-feature__copy a:hover{background:#47392a}
     .project-card{
       position:relative;min-height:184px;border-radius:18px;padding:1px;
       background:linear-gradient(135deg,#523016 0%,#e6c37d 15%,#8f5927 31%,#4d2f17 49%,#c7964b 68%,#f0d18f 84%,#6c421f 100%);
@@ -274,6 +280,7 @@
       .intro{grid-template-columns:1fr;gap:20px}
       .manifest{padding-left:20px}
       .projects{grid-template-columns:1fr}
+      .gr-pro-feature{grid-template-columns:1fr;gap:14px}
       .project-card__inner{grid-template-columns:32% 68%}
       .hero__mark{width:clamp(205px,43vw,275px)}
     }
@@ -422,6 +429,15 @@
               </article>
 
             </div>
+            <aside class="gr-pro-feature" aria-label="GewitterRadar PRO – neue Einblicke">
+              <a href="gewitterradar-pro.html?bild=synoptik#galerie" aria-label="GewitterRadar PRO Bildergalerie öffnen"><img src="https://raw.githubusercontent.com/TheDaimos/gewitterradar/76dc98531c88ba3a386f61b2db45ffba00f49950/docs/assets/pro-showcase/gr-pro-0123.jpg" loading="lazy" alt="Windströmungen, Isobaren und Wetterebenen in GewitterRadar PRO"></a>
+              <div class="gr-pro-feature__copy">
+                <div class="section-label">Neue Einblicke · GewitterRadar PRO 4.11</div>
+                <h3>Von der Blitzkarte zum Wetter-Cockpit</h3>
+                <p>Weltweite Standortsuche, Gewittercluster, Beobachtungsradien und Verlauf bilden das Fundament. Hinzu kommen mit WeatherRouter Niederschlag, Wind, Temperatur, Wolken und Synoptik. Sechs echte Aufnahmen zeigen die Entwicklung – mit einer per Touch und Tastatur bedienbaren Bildergalerie.</p>
+                <a href="gewitterradar-pro.html?bild=synoptik#galerie">PRO-Vorstellung und Bildergalerie ansehen</a>
+              </div>
+            </aside>
           </section>
 
           <section class="contact-wrap" id="kontakt">

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071018">
+  <meta name="description" content="GewitterRadar PRO: Live-Gewitter, weltweite Standortsuche, Wetterebenen, Wind, Synoptik, Eye Hub und eine interaktive Galerie echter Aufnahmen.">
+  <title>GewitterRadar PRO · Einblicke und Funktionen · Project Hub</title>
+  <link rel="icon" href="assets/ck-logo.svg">
+  <style>
+    :root {color-scheme:dark;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--bg:#071018;--panel:#0d1b29;--gold:#e5bc70;--line:rgba(229,188,112,.35);--text:#edf3f9;--muted:#b4c5d4}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% 0,rgba(46,93,122,.22),transparent 45%),#071018;color:var(--text)}a{color:var(--gold)}button{font:inherit}
+    .shell{width:min(1100px,calc(100% - 36px));margin-inline:auto}
+    .top{background:rgba(5,11,17,.9);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+    .top-inner{min-height:60px;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#f3dba9;font-weight:800}.brand img{width:37px;height:37px}.nav-links{display:flex;gap:18px;font-size:.9rem}.nav-links a{text-decoration:none}
+    .hero{text-align:center;padding:45px 12px 30px}.eyebrow{font-size:.76rem;color:#e7c886;letter-spacing:.16em;text-transform:uppercase;font-weight:800}.hero img{display:block;width:min(560px,100%);max-height:145px;object-fit:contain;margin:12px auto}.hero h1{font-size:clamp(1.8rem,5vw,3.4rem);color:#f4dbab;margin:8px 0}.hero p{color:var(--muted);line-height:1.75;max-width:780px;margin:10px auto}.stamp{color:#b7c9d6;font-size:.86rem}
+    .frame{border:2px solid #b18449;border-radius:22px;background:linear-gradient(145deg,#102335,#09131e);box-shadow:0 0 0 3px rgba(224,179,106,.13),0 24px 55px #0007;overflow:hidden;margin-bottom:35px}
+    .section{padding:26px 32px;border-top:1px solid var(--line)}.section h2{margin:0 0 14px;color:#edc98a;font-size:1.5rem}.section p{line-height:1.7;color:var(--muted)}
+    .basics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.basic{padding:17px;border:1px solid rgba(225,186,114,.22);background:rgba(255,255,255,.025);border-radius:13px}.basic h3{font-size:1.04rem;color:#f1d39b;margin:0 0 7px}.basic p{margin:0;font-size:.94rem}
+    .gallery{text-align:center}.viewer{position:relative;display:flex;align-items:center;justify-content:center;background:#050b12;min-height:240px;border:1px solid rgba(225,186,114,.3);border-radius:14px;overflow:hidden}.viewer img{width:100%;height:auto;max-height:72vh;object-fit:contain;display:block}.viewer img[hidden]{display:none}.close{position:absolute;right:13px;top:13px;width:39px;height:39px;border:1px solid #e7bf77;border-radius:50%;color:#f5d795;background:rgba(8,16,25,.88);cursor:pointer;font-size:1.4rem}.close:focus-visible,.gallery-btn:focus-visible,.thumb:focus-visible{outline:3px solid #60cbe9;outline-offset:2px}
+    .gallery-controls{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin:14px auto}.gallery-btn{width:58px;height:48px;border:1px solid #b88c4e;border-radius:13px;background:linear-gradient(180deg,#503f2b,#1c2026);color:#f5dca5;font-size:2rem;cursor:pointer;line-height:1}.gallery-btn:hover{background:#604629}.gallery-btn:last-child{justify-self:end}.counter{color:#e8c681;font-weight:700;font-variant-numeric:tabular-nums}
+    .caption{min-height:116px;margin-inline:auto;max-width:850px}.caption h3{color:#f4d79e;font-size:1.2rem;margin:2px 0 8px}.caption p{color:#c5d3df;line-height:1.7;margin:0}
+    .thumbs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:22px}.thumb{padding:3px;border-radius:8px;border:1px solid #6e5b43;background:#0b1823;cursor:pointer;opacity:.66}.thumb[aria-current="true"]{opacity:1;border-color:#e6c382;box-shadow:0 0 0 2px rgba(230,195,130,.35)}.thumb img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:5px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap}.action{padding:11px 16px;border:1px solid #b88c4e;border-radius:10px;background:#342c22;color:#f5dca5;text-decoration:none;font-weight:700}.action.primary{background:linear-gradient(145deg,#21506e,#0b2a41);border-color:#4ea3c7;color:#e8faff}
+    footer{text-align:center;color:#a1b0bc;font-size:.85rem;padding:20px 5px 35px}
+    @media(max-width:650px){.shell{width:calc(100% - 20px)}.nav-links{gap:10px;font-size:.78rem}.hero{padding:27px 5px 22px}.section{padding:22px 14px}.basics{grid-template-columns:1fr}.gallery-controls{gap:4px}.gallery-btn{width:55px}.thumbs{grid-template-columns:repeat(3,minmax(0,1fr))}.viewer{min-height:140px}.caption{min-height:155px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+  <header class="top"><div class="shell top-inner"><a class="brand" href="./"><img src="assets/ck-logo.svg" alt="">Project Hub</a><nav class="nav-links" aria-label="Navigation"><a href="#grundfunktionen">Funktionen</a><a href="#galerie">Galerie</a><a href="https://github.com/TheDaimos/gewitterradar/blob/deploy/dev/README.md">GitHub</a></nav></div></header>
+  <main class="shell">
+    <header class="hero"><div class="eyebrow">Home Assistant · GewitterRadar und WeatherRouter</div><h1>GewitterRadar PRO</h1><p>Eine Idee weiter gedacht. Von der ursprünglichen Blitzkarte zur gemeinsamen Oberfläche für Gewitter, Niederschlag, Wind, Temperatur, Wolken und großräumige Wetterlagen.</p><p class="stamp">Originalentwicklung und Konzept: <strong>Christian Köhler</strong> · Einblicke in 4.11.243 DEV / FINAL-Kandidat</p></header>
+    <div class="frame">
+      <section class="section" id="grundfunktionen"><h2>Die Grundlagen, die alles tragen</h2><div class="basics">
+        <article class="basic"><h3>📍 Weltweite Standortsuche</h3><p>Orte und Postleitzahlen suchen, direkt Koordinaten eingeben, Referenzstandorte wechseln und bevorzugte Orte speichern. Der Kartenfokus folgt der gewählten Region – von der eigenen Umgebung bis zur weltweiten Ansicht.</p></article>
+        <article class="basic"><h3>⚡ Live-Blitze und Gewittercluster</h3><p>Aktuelle Blitzereignisse, Gewitteransammlungen und eine navigierbare Karte helfen bei der Einschätzung der Wetterlage. Die Blitzdaten stammen aus der separaten Home-Assistant-Integration Blitzortung.org.</p></article>
+        <article class="basic"><h3>🧭 Radien, Kompass und Verlauf</h3><p>Beobachtungs- und Gefahrenradien zeigen relevante Distanzen. Kompass, Richtungshinweise und ein 120-Minuten-Verlauf ergänzen den schnellen Überblick über Aktivität und Entwicklung.</p></article>
+        <article class="basic"><h3>🌍 Kartenbedienung und Personalisierung</h3><p>Zoom, Verschieben, gespeicherte Einstellungen, Benutzersicherungen, hilfreiche Erklärungen und 19 Sprachvarianten sind Teil der Grundausstattung. Die Bedienung ist für Desktop und Touch ausgelegt.</p></article>
+      </div></section>
+      <section class="section"><h2>Das PRO-Erlebnis</h2><p>WeatherRouter liefert zusätzliche, fachlich getrennte Wetterdatenpfade. GewitterRadar visualisiert sie auf einer gemeinsamen Karte: DWD-/OPERA-Niederschlag, optionale NASA-Daten, Windmodi bis zum animierten Snake Flow, Temperaturfelder, Wolken- und Satelliteneindrücke sowie Hoch-/Tiefdrucksymbole, Isobaren und meteorologische Fronten. Eye Hub und Eye Control organisieren den direkten Zugriff auf die Ebenen. Ob eine Datenebene gerade dargestellt wird, hängt von ihrer Verfügbarkeit und Abdeckung ab.</p></section>
+      <section class="section gallery" id="galerie"><h2>Originalaufnahmen aus der Entwicklung</h2><p>Sechs echte Ansichten aus GewitterRadar 4.11. Auf dem Desktop mit den Pfeiltasten, mobil per Wischgeste oder über die goldenen Chevrons navigieren.</p>
+        <div class="viewer" id="viewer"><img id="mainImage" alt="GewitterRadar PRO – Galerieansicht" src="" loading="eager"><button class="close" id="closeGallery" type="button" aria-label="Galerie schließen und zur Übersicht zurückkehren" title="Schließen">×</button></div>
+        <div class="gallery-controls"><button class="gallery-btn" id="prev" type="button" aria-label="Vorheriges Bild">❮</button><span class="counter" id="counter" aria-live="polite">1 / 6</span><button class="gallery-btn" id="next" type="button" aria-label="Nächstes Bild">❯</button></div>
+        <div class="caption" aria-live="polite"><h3 id="captionTitle"></h3><p id="captionText"></p></div>
+        <div class="thumbs" id="thumbs" role="group" aria-label="Bildergalerie auswählen"></div>
+      </section>
+      <section class="section"><h2>Weiter entdecken</h2><p>Diese neue Vorstellung ergänzt die bisherige GewitterRadar-Projektseite. Alte Inhalte und Verlinkungen bleiben erhalten. Die gezeigte 4.11 ist ein DEV-/FINAL-Kandidat und noch kein veröffentlichter stabiler FINAL-Release.</p><div class="actions"><a class="action primary" href="https://github.com/TheDaimos/gewitterradar/blob/deploy/dev/README.md">4.11 PRO · Funktionen und Installation</a><a class="action" href="https://thedaimos.github.io/gewitterradar/">Bisherige Projektseite</a><a class="action" href="./">Alle Projekte</a></div></section>
+    </div>
+  </main>
+  <footer>Eine Idee weiter gedacht. · Konzept und Entwicklung: <strong>Christian Köhler</strong></footer>
+  <script>
+    (() => {
+      'use strict';
+      const base='https://raw.githubusercontent.com/TheDaimos/gewitterradar/76dc98531c88ba3a386f61b2db45ffba00f49950/docs/assets/pro-showcase/';
+      const images=[
+        {id:'gewitter',file:'gr-pro-0112.jpg',title:'Blitzaktivität und Gewittercluster',description:'Eine dichte regionale Gewitterlage: Ereignisse und Cluster lassen Aktivität und räumliche Verteilung erkennen. Über Standortsuche, Zoom und gespeicherte Orte kann die Beobachtungsregion gewechselt werden.'},
+        {id:'wetter',file:'gr-pro-0118.jpg',title:'Niederschlag und meteorologische Felder',description:'Mehrere Wetterebenen werden gemeinsam sichtbar. Farbflächen und Intensitäten erleichtern den Vergleich von Niederschlag und den umliegenden Wetterverhältnissen.'},
+        {id:'synoptik',file:'gr-pro-0123.jpg',title:'Windströmungen und Synoptik',description:'Animierte Windströme werden mit Isobaren sowie Hoch- und Tiefdruckkennzeichen kombiniert. So lässt sich ein großräumiges Wetterbild unmittelbar auf der Karte erkunden.'},
+        {id:'wolken',file:'gr-pro-0127.jpg',title:'Wolkenstrukturen und Niederschlag',description:'Satellitenartige Wolkenfelder und die farbige Niederschlagsebene machen Wetterstrukturen aus zwei Perspektiven gleichzeitig sichtbar. Ihre Verfügbarkeit hängt von den eingebundenen Quellen ab.'},
+        {id:'karte',file:'gr-pro-regional-map.png',title:'Regionale Karte mit Wetter-Icons',description:'Die Grundkarte bleibt das zentrale Arbeitsinstrument. Frei positionierbare Wetter-Icons geben direkten Zugriff auf einzelne Funktionen und erleichtern die Touchbedienung.'},
+        {id:'eye-control',file:'gr-pro-eye-control.png',title:'Eye Hub und Eye Control',description:'Geschlossenes Eye, optionale Auren und die konfigurierbaren Funktionssymbole zeigen das eigenständige Bedienkonzept. Größen, Platzierung, Belegung und Gruppierung können angepasst werden.'}
+      ];
+      const $=id=>document.getElementById(id),main=$('mainImage'),counter=$('counter'),title=$('captionTitle'),description=$('captionText'),thumbs=$('thumbs');
+      let current=0,touchStart=null;
+      for(const [i,item] of images.entries()){
+        const button=document.createElement('button');button.type='button';button.className='thumb';button.setAttribute('aria-label',`Bild ${i+1}: ${item.title}`);
+        const img=document.createElement('img');img.src=base+item.file;img.alt='';img.loading='lazy';button.append(img);button.addEventListener('click',()=>show(i));thumbs.append(button);
+      }
+      function show(index){current=(index+images.length)%images.length;const item=images[current];main.src=base+item.file;main.alt=item.title;counter.textContent=`${current+1} / ${images.length}`;title.textContent=item.title;description.textContent=item.description;
+        Array.from(thumbs.children).forEach((node,i)=>node.setAttribute('aria-current',i===current?'true':'false'));
+        const url=new URL(location.href);url.searchParams.set('bild',item.id);history.replaceState(null,'',url);
+      }
+      $('prev').addEventListener('click',()=>show(current-1));$('next').addEventListener('click',()=>show(current+1));
+      $('closeGallery').addEventListener('click',()=>{location.href='./#projekte';});
+      document.addEventListener('keydown',event=>{if(event.key==='ArrowLeft'){event.preventDefault();show(current-1);}if(event.key==='ArrowRight'){event.preventDefault();show(current+1);}if(event.key==='Escape')location.href='./#projekte';});
+      const viewer=$('viewer');viewer.addEventListener('touchstart',event=>{touchStart=event.changedTouches[0]?.clientX??null;},{passive:true});
+      viewer.addEventListener('touchend',event=>{if(touchStart===null)return;const diff=(event.changedTouches[0]?.clientX??touchStart)-touchStart;touchStart=null;if(Math.abs(diff)>45)show(current+(diff<0?1:-1));},{passive:true});
+      const requested=new URL(location.href).searchParams.get('bild');const initial=images.findIndex(item=>item.id===requested);show(initial<0?0:initial);
+    })();
+  </script>
+</body>
+</html>
