@@ -8,7 +8,7 @@ const stamp=()=>new Date().toISOString();
 const put=(id,value,attributes={})=>states[id]={entity_id:id,state:String(value),attributes,last_changed:stamp(),last_updated:stamp()};
 let card,sequence=0;
 const scenarios={calm:{n:0,d:1},approach:{n:16,d:.65},near:{n:24,d:.09},away:{n:13,d:1.15}};
-const profile={id:'a'.repeat(32),name:'Demo',revision:1,settings:{}};
+const profile={id:'a'.repeat(32),name:'Demo',revision:1,settings:{'gewitterradar-about-onboarding-version':'1','gewitterradar-pro-welcome-dismissed':'1','gewitterradar-first-steps-dismissed':'1'}};
 const wind='weather.model.wind_10m.layer',temp='weather.model.temperature_2m.layer';
 const cap=(id,phenomena,extra={})=>({id,enabled:true,available:true,domain:'weather',family:'model',phenomena,resource_types:['raster_tile'],spatial_contexts:['bbox'],title:'Demo · '+phenomena[0],...extra});
 const catalog=[cap(wind,['wind']),cap(temp,['temperature']),cap('weather.point.wind_speed',['wind'],{family:'point',resource_types:['value'],spatial_contexts:['point']}),cap('weather.point.wind_direction',['wind'],{family:'point',resource_types:['value'],spatial_contexts:['point']})];
@@ -46,8 +46,14 @@ try{
  await import('./frontend/gewitterradar.js');await customElements.whenDefined('gewitterradar-card');
  card=document.createElement('gewitterradar-card');card.setConfig({initial_zoom:7});window.card=card;
  put('switch.gewitterradar_language_initialized','on');put('input_select.lightning_detection_language','Deutsch',{options:['Deutsch','English']});
+ const slot=encodeURIComponent(JSON.stringify([hass.user.id,location.pathname.replace(/\/+$/,''),'']));
+ localStorage.setItem('gewitterradar:vault:v1:binding:'+slot,profile.id);
+ // Vault releases defer actual setConfig until connected and profile hydration.
+ mount.append(card);publish();
+ const deadline=Date.now()+15000;
+ while(!card._config){if(Date.now()>deadline)throw Error('Demo profile initialization timed out: '+card._settingsVault?.status);await new Promise(r=>setTimeout(r,50))}
  helper('_observationEntity',200,{min:10,max:1000,step:1});helper('_stormEntity',100,{min:5,max:200,step:1});helper('_dangerEntity',20,{min:1,max:100,step:1});helper('_animationEntity','off');helper('_mapGroupingEntity','on');helper('_stormSimulationEntity','off');
- applyScenario();mount.append(card);window.demo={release,card,states,applyScenario};window.ready=true;status.textContent='Original-Frontend geladen · Karte und Funktionen werden initialisiert';
+ applyScenario();window.demo={release,card,states,applyScenario};window.ready=true;status.textContent='Original-Frontend geladen · Karte und Funktionen werden initialisiert';
  document.getElementById('scenario').addEventListener('change',applyScenario);
  document.getElementById('advance').addEventListener('click',()=>{strike(scenarios[document.getElementById('scenario').value].d,sequence);helper('_counterEntity',Object.keys(states).filter(k=>k.startsWith('geo_location.lightning_strike_demo_')).length);publish()});
  document.getElementById('reset').addEventListener('click',()=>{location.reload()});
