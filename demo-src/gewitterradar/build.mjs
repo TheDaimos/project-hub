@@ -12,3 +12,6 @@ for(const release of versions){
  const hashes={};async function inventory(dir){for(const e of (await fs.readdir(dir,{withFileTypes:true})).sort((a,b)=>a.name.localeCompare(b.name))){const f=path.join(dir,e.name);if(e.isDirectory())await inventory(f);else if(e.isFile())hashes[path.relative(out,f)]=crypto.createHash('sha256').update(await fs.readFile(f)).digest('hex')}}
  await inventory(path.join(out,'frontend'));await fs.writeFile(path.join(out,'source-sha256.json'),JSON.stringify(hashes,null,2));
 }
+
+// Assemble archive only from the pinned build inventory.
+for(const [src,dest] of [['archive.html','index.html'],['archive.css','archive.css'],['archive.js','archive.js'],['versions.json','versions.json']])await fs.copyFile(new URL('./'+src,import.meta.url),path.join(root,dest));
