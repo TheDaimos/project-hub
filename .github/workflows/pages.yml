@@ -20,11 +20,26 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build historical demos from pinned releases
+        run: |
+          npm install --no-save --ignore-scripts leaflet@1.9.4 playwright@1.51.1
+          npx playwright install --with-deps chromium webkit
+          node demo-src/gewitterradar/build.mjs
+          node demo-src/gewitterradar/test.mjs
+      - name: Stage public website only
+        run: |
+          mkdir -p public-site/demos/gewitterradar
+          cp index.html public-site/
+          cp -a assets public-site/
+          cp -a gr-demo-build/. public-site/demos/gewitterradar/
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
@@ -33,7 +48,7 @@ jobs:
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: public-site
           name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Deploy to GitHub Pages

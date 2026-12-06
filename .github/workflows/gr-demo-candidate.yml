@@ -1,0 +1,20 @@
+name: GewitterRadar historical demo candidate
+on:
+  push:
+    branches: [feature/gewitterradar-live-demo]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --ignore-scripts leaflet@1.9.4 playwright@1.51.1
+      - run: npx playwright install --with-deps chromium webkit
+      - run: node demo-src/gewitterradar/build.mjs
+      - run: node demo-src/gewitterradar/test.mjs

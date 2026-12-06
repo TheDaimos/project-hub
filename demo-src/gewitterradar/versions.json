@@ -1,0 +1,37 @@
+[
+  {
+    "tag": "v4.13",
+    "label": "V4.13 FINAL",
+    "sha": "509daeb7245f42b23e46f72b4d002c42f0d7f56e"
+  },
+  {
+    "tag": "v4.12",
+    "label": "V4.12 FINAL",
+    "sha": "c712a2526faeb55b9cc1926a656268611f56e776"
+  },
+  {
+    "tag": "v4.11.3",
+    "label": "V4.11.03 FINAL",
+    "sha": "af70fe2bf85a88fdea402cf46e3bd6a11903189b"
+  },
+  {
+    "tag": "v4.11.2",
+    "label": "V4.11.2 FINAL",
+    "sha": "0d415abb77ba037f2b2fe8304369e8cb19f4281f"
+  },
+  {
+    "tag": "v4.11.1",
+    "label": "V4.11.1 FINAL",
+    "sha": "a6165bb20453411a5d6b417ceba5e6b9a1d0bb8f"
+  },
+  {
+    "tag": "v4.11",
+    "label": "V4.11 FINAL",
+    "sha": "9947a657ec51d284e94fb02187411709b78f2b7f"
+  },
+  {
+    "tag": "v4.10-model-b-20261109",
+    "label": "V4.10 FINAL – Modell B",
+    "sha": "8a7e3a31a810b1b7a817a26a126e9254d4b9c75b"
+  }
+]
