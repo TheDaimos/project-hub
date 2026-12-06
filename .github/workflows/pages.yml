@@ -25,6 +25,46 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Checkout pinned Weather Station Premium project page
+        uses: actions/checkout@v4
+        with:
+          repository: TheDaimos/EcoWitt_WS90_WeatherStation_Pub
+          ref: cdbed016bae49a1999fdce6ce9b64bce4b305320
+          path: _wsp-source
+          persist-credentials: false
+          sparse-checkout: docs
+
+      - name: Assemble public site
+        shell: bash
+        run: |
+          set -euo pipefail
+          site="$RUNNER_TEMP/project-hub-site"
+          src="_wsp-source/docs"
+          dest="$site/weather-station-premium"
+          mkdir -p "$dest/assets/branding" "$dest/demo/tests"
+          cp index.html README.md "$site/"
+          cp -a assets "$site/"
+          cp "$src/index.html" "$src/style.css" "$src/script.js" "$dest/"
+          cp "$src/assets/branding/emblem-1024.png" "$src/assets/branding/emblem-64.png" "$dest/assets/branding/"
+          cp "$src/demo/demo.html" "$src/demo/"*.js "$dest/demo/"
+          cp "$src/demo/tests/native-demo.js" "$dest/demo/tests/"
+          cp -a "$src/demo/assets" "$dest/demo/"
+          touch "$site/.nojekyll"
+          test -f "$dest/demo/weather-station-premium.js"
+          test -f "$dest/assets/branding/emblem-1024.png"
+
+      - name: Browser smoke test of project page and demo
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/wsp-smoke" --no-audit --no-fund playwright@1.51.1
+          "$RUNNER_TEMP/wsp-smoke/node_modules/.bin/playwright" install chromium
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/project-hub-site" > "$RUNNER_TEMP/wsp-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          NODE_PATH="$RUNNER_TEMP/wsp-smoke/node_modules" node .github/scripts/wsp-preview-smoke.cjs
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
@@ -33,7 +73,7 @@ jobs:
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: ${{ runner.temp }}/project-hub-site
           name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Deploy to GitHub Pages
